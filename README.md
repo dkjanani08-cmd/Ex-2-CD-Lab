@@ -1,4 +1,6 @@
 # Ex-2-GENERATION OF LEXICAL TOKENS LEX FLEX TOOL
+## NAME : d.janani
+## REG NO : 212225040142
 # AIM
 ## To write a lex program to implement lexical analyzer to recognize a few patterns.
 # ALGORITHM
@@ -32,6 +34,80 @@
 7.	Compile that file with C compiler and verify the output.
 
 # INPUT
+
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+int isKeyword(char buffer[]) {
+char keywords[5][10] = {"if", "else", "while", "for", "int"};
+for (int i = 0; i < 5; ++i) {
+if (strcmp(buffer, keywords[i]) == 0) {
+return 1;
+}
+}
+return 0;
+}
+int main() {
+char ch;
+char operators[] = "+-*/=;";
+char buffer[15];
+int i = 0;
+printf("Enter your input :\n");
+while ((ch = getchar()) != EOF) {
+if (strchr(operators, ch) != NULL) {
+if (i > 0) {
+buffer[i] = '\0';
+if (isKeyword(buffer)) {
+printf("Keyword: %s\n", buffer);
+} else if (isalpha(buffer[0]) && strlen(buffer) == 1) {
+printf("Identifier: %s\n", buffer);
+} else if (isdigit(buffer[0])) {
+printf("Number: %s\n", buffer);
+}
+i = 0;
+}
+printf("Operator: %c\n", ch);
+} else if (isalnum(ch)) {
+if (i < 14) {
+buffer[i++] = ch;
+}
+} else if ((ch == ' ' || ch == '\n' || ch == '\t') && i > 0) {
+buffer[i] = '\0';
+if (isKeyword(buffer)) {
+printf("Keyword: %s\n", buffer);
+} else if (isalpha(buffer[0]) && strlen(buffer) == 1) {
+printf("Identifier: %s\n", buffer);
+} else if (isdigit(buffer[0])) {
+printf("Number: %s\n", buffer);
+}
+i = 0;
+}
+if (i > 0 && isalpha(buffer[i-1]) && isdigit(ch)) {
+buffer[i] = '\0';
+if (isKeyword(buffer)) {
+printf("Keyword: %s\n", buffer);
+} else if (isalpha(buffer[0]) && strlen(buffer) == 1) {
+printf("Identifier: %s\n", buffer);
+}
+i = 0;
+buffer[i++] = ch;
+}
+}
+if (i > 0) {
+buffer[i] = '\0';
+if (isKeyword(buffer)) {
+printf("Keyword: %s\n", buffer);
+} else if (isalpha(buffer[0]) && strlen(buffer) == 1) {
+printf("Identifier: %s\n", buffer);
+} else if (isdigit(buffer[0])) {
+printf("Number: %s\n", buffer);
+}
+}
+return 0;
+}
+
 # OUTPUT
+<img width="273" height="301" alt="image" src="https://github.com/user-attachments/assets/7f354316-2ae3-4b3d-b9b4-524dde06c963" />
+
 # RESULT
 ## The lexical analyzer is implemented using lex and the output is verified.

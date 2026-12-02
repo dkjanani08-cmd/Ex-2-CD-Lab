@@ -1,5 +1,5 @@
 # Ex-2-GENERATION OF LEXICAL TOKENS LEX FLEX TOOL
-## NAME : d.janani
+## NAME : D.Janani
 ## REG NO : 212225040142
 # AIM
 ## To write a lex program to implement lexical analyzer to recognize a few patterns.

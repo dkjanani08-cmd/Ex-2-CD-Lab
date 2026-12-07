@@ -86,7 +86,7 @@ return 0;
 ```
 # OUTPUT
 
-<img width="1157" height="552" alt="image" src="https://github.com/user-attachments/assets/fbe63835-c370-4f06-92a7-849d12d42746" />
+<img width="1815" height="866" alt="image" src="https://github.com/user-attachments/assets/08a43e5c-321b-49cd-b7e6-1795a9518f42" />
 
 
 # RESULT

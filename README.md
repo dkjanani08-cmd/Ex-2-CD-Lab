@@ -1,6 +1,8 @@
+# Developed by: Janani D
+# Register number: 212225040142
+# Date : 07.12.2026
+
 # Ex-2-GENERATION OF LEXICAL TOKENS LEX FLEX TOOL
-## NAME : D.Janani
-## REG NO : 212225040142
 # AIM
 ## To write a lex program to implement lexical analyzer to recognize a few patterns.
 # ALGORITHM
@@ -35,79 +37,57 @@
 
 # INPUT
 
-#include <stdio.h>
-#include <ctype.h>
-#include <string.h>
-int isKeyword(char buffer[]) {
-char keywords[5][10] = {"if", "else", "while", "for", "int"};
-for (int i = 0; i < 5; ++i) {
-if (strcmp(buffer, keywords[i]) == 0) {
-return 1;
+```
+
+
+%{
+ int COMMENT=0;
+%}
+identifier [a-zA-Z][a-zA-Z0-9]*
+%%
+#.* { printf("\n%s is a PREPROCESSOR DIRECTIVE",yytext);} 
+int | float | char | double | while | for | do | if |
+break | continue | void | switch | case | long | struct | const | typedef | return | else |
+goto {printf("\n\t%s is a KEYWORD",yytext);}
+"/*" {COMMENT = 1;}
+"*/" {COMMENT = 0;}
+{identifier}\( {if(!COMMENT)printf("\n\nFUNCTION\n\t%s",yytext);}
+\{ {if(!COMMENT) printf("\n BLOCK BEGINS");}
+\} {if(!COMMENT) printf("\n BLOCK ENDS");}
+{identifier}(\[[0-9]*\])? {if(!COMMENT) printf("\n %s IDENTIFIER",yytext);}
+\".*\" {if(!COMMENT) printf("\n\t%s is a STRING",yytext);}
+[0-9]+ {if(!COMMENT) printf("\n\t%s is a NUMBER",yytext);}
+\)(\;)? {if(!COMMENT) printf("\n\t");ECHO;printf("\n");}
+\( ECHO;
+= {if(!COMMENT)printf("\n\t%s is an ASSIGNMENT OPERATOR",yytext);}
+\<= |
+\>= |
+\< |
+== |
+\> {if(!COMMENT) printf("\n\t%s is a RELATIONAL OPERATOR",yytext);}
+%%
+int main(int argc,char **argv)
+{
+if (argc > 1)
+{
+FILE *file;
+file = fopen(argv[1],"r"); if(!file)
+{
+printf("could not open %s \n",argv[1]); exit(0);
 }
+yyin = file;
 }
-return 0;
-}
-int main() {
-char ch;
-char operators[] = "+-*/=;";
-char buffer[15];
-int i = 0;
-printf("Enter your input :\n");
-while ((ch = getchar()) != EOF) {
-if (strchr(operators, ch) != NULL) {
-if (i > 0) {
-buffer[i] = '\0';
-if (isKeyword(buffer)) {
-printf("Keyword: %s\n", buffer);
-} else if (isalpha(buffer[0]) && strlen(buffer) == 1) {
-printf("Identifier: %s\n", buffer);
-} else if (isdigit(buffer[0])) {
-printf("Number: %s\n", buffer);
-}
-i = 0;
-}
-printf("Operator: %c\n", ch);
-} else if (isalnum(ch)) {
-if (i < 14) {
-buffer[i++] = ch;
-}
-} else if ((ch == ' ' || ch == '\n' || ch == '\t') && i > 0) {
-buffer[i] = '\0';
-if (isKeyword(buffer)) {
-printf("Keyword: %s\n", buffer);
-} else if (isalpha(buffer[0]) && strlen(buffer) == 1) {
-printf("Identifier: %s\n", buffer);
-} else if (isdigit(buffer[0])) {
-printf("Number: %s\n", buffer);
-}
-i = 0;
-}
-if (i > 0 && isalpha(buffer[i-1]) && isdigit(ch)) {
-buffer[i] = '\0';
-if (isKeyword(buffer)) {
-printf("Keyword: %s\n", buffer);
-} else if (isalpha(buffer[0]) && strlen(buffer) == 1) {
-printf("Identifier: %s\n", buffer);
-}
-i = 0;
-buffer[i++] = ch;
-}
-}
-if (i > 0) {
-buffer[i] = '\0';
-if (isKeyword(buffer)) {
-printf("Keyword: %s\n", buffer);
-} else if (isalpha(buffer[0]) && strlen(buffer) == 1) {
-printf("Identifier: %s\n", buffer);
-} else if (isdigit(buffer[0])) {
-printf("Number: %s\n", buffer);
-}
-}
+yylex(); printf("\n\n"); return 0;
+} int yywrap()
+{
 return 0;
 }
 
+```
 # OUTPUT
-<img width="273" height="301" alt="image" src="https://github.com/user-attachments/assets/7f354316-2ae3-4b3d-b9b4-524dde06c963" />
+
+<img width="1157" height="552" alt="image" src="https://github.com/user-attachments/assets/fbe63835-c370-4f06-92a7-849d12d42746" />
+
 
 # RESULT
 ## The lexical analyzer is implemented using lex and the output is verified.
